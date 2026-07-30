@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PYRON Bistro — Food from Fire</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;500;600&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --char-black:#15100d;
+    --char-black-2:#1c1511;
+    --wood-brown:#241b16;
+    --wood-brown-2:#2c2119;
+    --ember-orange:#e85d0e;
+    --ember-red:#b02b13;
+    --gold-ember:#f2a65a;
+    --ash:#a89e92;
+    --ash-dim:#6f665c;
+    --smoke-cream:#f4ede1;
+    --line:rgba(244,237,225,0.1);
+    --radius:2px;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--char-black);
+    color:var(--smoke-cream);
+    font-family:'Work Sans', sans-serif;
+    font-weight:300;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3{
+    font-family:'Bebas Neue', sans-serif;
+    font-weight:400;
+    letter-spacing:0.02em;
+    line-height:0.95;
+    color:var(--smoke-cream);
+  }
+
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.28em;
+    text-transform:uppercase;
+    color:var(--ember-orange);
+    display:flex;
+    align-items:center;
+    gap:0.7em;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px;
+    height:1px;
+    background:var(--ember-orange);
+    display:inline-block;
+  }
+
+  a{color:inherit;text-decoration:none;}
+
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 6vw;
+  }
+
+  /* ---------- GÖRGETÉSES ANIMÁCIÓK (SCROLL REVEAL) ---------- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+  }
+  .reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .delay-1 { transition-delay: 0.15s; }
+  .delay-2 { transition-delay: 0.3s; }
+  .delay-3 { transition-delay: 0.45s; }
+
+  /* ---------- NAV & LOGO ---------- */
+  header{
+    position:fixed;
+    top:0;left:0;right:0;
+    z-index:100;
+    background:rgba(21,16,13,0.85);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+    height:80px;
+  }
+  nav{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 6vw;
+    height:100%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  
+  .logo a {
+    display: flex;
+    align-items: center;
+    position: relative;
+    height: 100%;
+    gap: 14px;
+  }
+  
+  header .logo-img {
+    height: 110px; 
+    width: auto;
+    flex-shrink: 0;
+    transform: translateY(15px); 
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+  header .logo-img:hover {
+    opacity: 0.85;
+    transform: translateY(17px) scale(1.03);
+  }
+
+  footer .logo-img {
+    height: 130px; 
+    width: auto;
+    flex-shrink: 0;
+    transition: opacity 0.3s ease;
+  }
+  footer .logo-img:hover {
+    opacity: 0.8;
+  }
+
+  .logo-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 0.1em;
+    color: var(--smoke-cream);
+    transition: color 0.3s ease;
+  }
+  .logo a:hover .logo-title {
+    color: var(--gold-ember);
+  }
+
+  .nav-links{
+    display:flex;
+    gap:36px;
+    font-size:0.82rem;
+    letter-spacing:0.03em;
+  }
+  .nav-links a{
+    color:var(--ash);
+    transition:color 0.25s;
+    position:relative;
+  }
+  .nav-links a:hover, .nav-links a:focus-visible{color:var(--gold-ember);}
+  .nav-cta{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.05em;
+    border:1px solid var(--ember-orange);
+    color:var(--ember-orange);
+    padding:9px 18px;
+    transition:background 0.25s, color 0.25s, box-shadow 0.25s;
+    white-space:nowrap;
+  }
+  .nav-cta:hover, .nav-cta:focus-visible{
+    background:var(--ember-orange);
+    color:var(--char-black);
+    box-shadow: 0 0 15px rgba(232,93,14,0.4);
+  }
+
+  @media (max-width:760px){
+    .nav-links{display:none;}
+    header { height: 70px; }
+    header .logo-img { 
+      height: 90px; 
+      transform: translateY(10px);
+    }
+    .logo-title {
+      font-size: 1.6rem;
+    }
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding-top:120px;
+    overflow:hidden;
+    background:
+      radial-gradient(ellipse 70% 55% at 50% 100%, rgba(232,93,14,0.22), transparent 70%),
+      linear-gradient(180deg, var(--char-black) 0%, var(--char-black-2) 60%, #1a1210 100%);
+  }
+
+  .embers{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+  }
+  .ember{
+    position:absolute;
+    bottom:-20px;
+    width:5px;height:5px;
+    border-radius:50%;
+    background:var(--gold-ember);
+    box-shadow:0 0 8px 2px rgba(242,166,90,0.7);
+    opacity:0;
+    animation:rise linear infinite;
+  }
+  @keyframes rise{
+    0%{ transform:translateY(0) translateX(0); opacity:0; }
+    8%{ opacity:0.9; }
+    80%{ opacity:0.5; }
+    100%{ transform:translateY(-100vh) translateX(var(--drift,20px)); opacity:0; }
+  }
+
+  .hero-inner{
+    position:relative;
+    z-index:2;
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 6vw;
+    width:100%;
+  }
+
+  h1.headline{
+    font-size:clamp(3.4rem, 11vw, 8.5rem);
+    color:var(--smoke-cream);
+    margin:6px 0 22px;
+  }
+  h1.headline .fire{
+    color:transparent;
+    background:linear-gradient(100deg, var(--ember-orange), var(--gold-ember) 55%, var(--ember-red));
+    -webkit-background-clip:text;
+    background-clip:text;
+  }
+
+  .hero-sub{
+    max-width:480px;
+    font-size:1.05rem;
+    color:var(--ash);
+    font-weight:300;
+    margin-bottom:40px;
+  }
+
+  .hero-ctas{
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+    margin-bottom:70px;
+  }
+  .btn{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.78rem;
+    letter-spacing:0.05em;
+    padding:15px 28px;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    transition:transform 0.25s, background 0.25s, color 0.25s, border-color 0.25s, box-shadow 0.25s;
+  }
+  .btn-primary{
+    background:var(--ember-orange);
+    color:var(--char-black);
+    font-weight:600;
+  }
+  .btn-primary:hover{
+    background:var(--gold-ember); 
+    transform:translateY(-3px);
+    box-shadow: 0 8px 20px rgba(232,93,14,0.35);
+  }
+  .btn-ghost{
+    border:1px solid var(--line);
+    color:var(--smoke-cream);
+  }
+  .btn-ghost:hover{
+    border-color:var(--gold-ember); 
+    color:var(--gold-ember); 
+    transform:translateY(-3px);
+  }
+
+  .hero-meta{
+    display:flex;
+    gap:40px;
+    flex-wrap:wrap;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem;
+    color:var(--ash-dim);
+    letter-spacing:0.04em;
+    border-top:1px solid var(--line);
+    padding-top:22px;
+  }
+  .hero-meta strong{color:var(--ash); font-weight:500;}
+
+  .char-divider{
+    display:block;
+    width:100%;
+    height:26px;
+    line-height:0;
+  }
+  .char-divider svg{width:100%;height:100%;display:block;}
+
+  section{
+    padding:110px 0;
+    position:relative;
+  }
+  .section-head{
+    max-width:640px;
+    margin-bottom:64px;
+  }
+  .section-head h2{
+    font-size:clamp(2.4rem, 5vw, 3.6rem);
+    margin-top:10px;
+  }
+
+  /* ---------- MENU ---------- */
+  .menu-section {
+    background: var(--char-black);
+  }
+  .menu-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+  }
+  @media (max-width: 900px) {
+    .menu-container { grid-template-columns: 1fr; gap: 60px; }
+  }
+  .menu-category {
+    margin-bottom: 50px;
+  }
+  .menu-category h3 {
+    font-size: 2.2rem;
+    color: var(--ember-orange);
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 12px;
+    margin-bottom: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .menu-category h3 .cat-note {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    color: var(--ash-dim);
+  }
+  
+  .menu-item {
+    margin-bottom: 24px;
+    padding: 6px 8px;
+    margin-left: -8px;
+    margin-right: -8px;
+    border-radius: 4px;
+    transition: transform 0.25s ease, background 0.25s ease;
+  }
+  .menu-item:hover {
+    transform: translateX(6px);
+    background: rgba(244, 237, 225, 0.02);
+  }
+  .menu-item:hover .menu-item-title {
+    color: var(--gold-ember);
+  }
+  .menu-item.compact {
+    margin-bottom: 14px;
+  }
+  
+  .menu-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+  }
+  .menu-item-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--smoke-cream);
+    transition: color 0.2s ease;
+  }
+  .menu-item-dots {
+    flex-grow: 1;
+    border-bottom: 1px dotted var(--ash-dim);
+    opacity: 0.4;
+  }
+  .menu-item-price {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1rem;
+    color: var(--gold-ember);
+    white-space: nowrap;
+  }
+  .menu-item-desc {
+    font-size: 0.85rem;
+    color: var(--ash);
+    margin-top: 6px;
+    max-width: 95%;
+  }
+  .sub-heading {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--gold-ember);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin: 28px 0 16px;
+  }
+  .menu-footer {
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--ash-dim);
+    margin-top: 40px;
+    font-family: 'JetBrains Mono', monospace;
+    padding: 20px;
+    border: 1px dashed var(--line);
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about{
+    background:var(--char-black-2);
+    border-top: 1px solid var(--line);
+  }
+  .about-grid{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:60px;
+    align-items:center;
+  }
+  .about-text p{
+    color:var(--ash);
+    font-size:1.02rem;
+    max-width:52ch;
+    margin-bottom:20px;
+  }
+  .about-text p:last-child{margin-bottom:0;}
+  .about-text strong{color:var(--smoke-cream); font-weight:500;}
+
+  .flame-panel{
+    position:relative;
+    aspect-ratio:4/5;
+    border:1px solid var(--line);
+    background:
+      radial-gradient(ellipse 90% 70% at 50% 100%, rgba(232,93,14,0.35), transparent 65%),
+      var(--wood-brown);
+    display:flex;
+    align-items:flex-end;
+    padding:28px;
+    overflow:hidden;
+    animation: emberPulse 4s infinite alternate ease-in-out;
+  }
+  @keyframes emberPulse {
+    0% { box-shadow: inset 0 0 20px rgba(232,93,14,0.05); }
+    100% { box-shadow: inset 0 0 45px rgba(232,93,14,0.25); }
+  }
+  .flame-panel svg{position:absolute; inset:0; width:100%; height:100%; opacity:0.9;}
+  .flame-panel .tag{
+    position:relative;
+    z-index:2;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.08em;
+    color:var(--smoke-cream);
+    background:rgba(21,16,13,0.55);
+    padding:10px 14px;
+    border-left:2px solid var(--ember-orange);
+  }
+
+  @media (max-width:860px){
+    .about-grid{grid-template-columns:1fr; gap:44px;}
+    .flame-panel{aspect-ratio:16/10;}
+  }
+
+  /* ---------- LOCATION ---------- */
+  .location-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .location-info, .location-map{
+    background:var(--char-black);
+    padding:52px 44px;
+  }
+  .info-row{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    padding:22px 0;
+    border-bottom:1px solid var(--line);
+    transition: transform 0.25s ease;
+  }
+  .info-row:hover {
+    transform: translateX(4px);
+  }
+  .info-row:first-child{padding-top:0;}
+  .info-row:last-child{border-bottom:none;}
+  .info-label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.68rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--ash-dim);
+  }
+  .info-value{
+    font-size:1.15rem;
+    color:var(--smoke-cream);
+    font-weight:400;
+  }
+  .info-value a:hover{color:var(--gold-ember);}
+  .info-note{
+    font-size:0.82rem;
+    color:var(--ash-dim);
+    margin-top:2px;
+  }
+
+  .location-map{
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    background:
+      radial-gradient(ellipse 80% 60% at 30% 20%, rgba(232,93,14,0.15), transparent 60%),
+      var(--wood-brown);
+    position:relative;
+  }
+  .pin{
+    width:46px;height:46px;
+    border:1px solid var(--ember-orange);
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:24px;
+    position:relative;
+  }
+  .pin::after{
+    content:"";
+    position:absolute;
+    inset:-8px;
+    border:1px solid rgba(232,93,14,0.3);
+    border-radius:50%;
+    animation: pinPulse 2s infinite;
+  }
+  @keyframes pinPulse {
+    0% { transform: scale(1); opacity: 0.8; }
+    100% { transform: scale(1.4); opacity: 0; }
+  }
+  .pin svg{width:20px;height:20px;fill:var(--ember-orange);}
+  .location-map h3{font-size:1.9rem; margin-bottom:10px;}
+  .location-map p{color:var(--ash); font-size:0.92rem; margin-bottom:28px; max-width:32ch;}
+
+  @media (max-width:860px){
+    .location-grid{grid-template-columns:1fr;}
+    .location-info, .location-map{padding:40px 28px;}
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--char-black-2);
+    border-top:1px solid var(--line);
+    padding:56px 0 32px;
+  }
+  .footer-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    flex-wrap:wrap;
+    gap:32px;
+    margin-bottom:48px;
+  }
+  .footer-tag{
+    color:var(--ash-dim);
+    font-size:0.85rem;
+    margin-top:10px;
+  }
+  .footer-links{
+    display:flex;
+    gap:44px;
+    flex-wrap:wrap;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.78rem;
+  }
+  .footer-links a{color:var(--ash); transition:color 0.2s;}
+  .footer-links a:hover{color:var(--gold-ember);}
+  .footer-bottom{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:12px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.68rem;
+    color:var(--ash-dim);
+    letter-spacing:0.04em;
+    padding-top:24px;
+    border-top:1px solid var(--line);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .ember{animation:none; display:none;}
+    .reveal { opacity: 1; transform: none; transition: none; }
+    html{scroll-behavior:auto;}
+    .flame-panel, .pin::after { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">
+      <a href="#">
+        <img src="pyron_transparent.png" alt="PYRON LOGO" class="logo-img">
+        <span class="logo-title">PYRON</span>
+      </a>
+    </div>
+    <div class="nav-links">
+      <a href="#menu">Étlap</a>
+      <a href="#about">Rólunk</a>
+      <a href="#location">Elérhetőség</a>
+    </div>
+    <a class="nav-cta" href="tel:+36708844730">Asztalfoglalás</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="embers" id="embers"></div>
+  <div class="hero-inner">
+    <h1 class="headline">FOOD<br>FROM <span class="fire">FIRE</span></h1>
+    <p class="hero-sub">PYRON Balatonföldváron: nyílt lángon, parázson készült húsok, füstös ízek, és egy hely, ahol a tűz dönti el, mi kerül az asztalra.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="tel:+36708844730">Foglalj asztalt →</a>
+      <a class="btn btn-ghost" href="#menu">Kínálatunk</a>
+    </div>
+    <div class="hero-meta">
+      <div>📍 <strong>Balatonföldvár,</strong> Budapesti út 120</div>
+      <div id="status-display">🕗 Nyitvatartás ellenőrzése...</div>
+      <div>📞 <strong>06 70 884 4730</strong></div>
+    </div>
+  </div>
+</section>
+
+<div class="char-divider">
+  <svg viewBox="0 0 1200 26" preserveAspectRatio="none"><path d="M0,26 L0,10 Q40,2 80,9 T160,7 Q200,14 240,6 T320,10 Q360,3 400,8 T480,5 Q520,12 560,7 T640,9 Q680,4 720,8 T800,6 Q840,13 880,7 T960,10 Q1000,3 1040,8 T1120,6 Q1160,12 1200,8 L1200,26 Z" fill="#1c1511"></path></svg>
+</div>
+
+<!-- ================= ÉTLAP SZEKCIÓ ================= -->
+<section id="menu" class="menu-section">
+  <div class="wrap">
+    <div class="section-head reveal" style="margin-bottom: 40px;">
+      <div class="eyebrow">KÍNÁLATUNK</div>
+      <h2>Étlap</h2>
+    </div>
+    
+    <div class="menu-container">
+      <!-- BAL OSZLOP: GRILL -->
+      <div>
+        <div class="menu-category reveal delay-1">
+          <h3>Parázsról és Grillről</h3>
+          <div class="menu-item"><div class="menu-item-header"><span class="menu-item-title">Ribeye Steak</span><div class="menu-item-dots"></div><span class="menu-item-price">11 900 Ft</span></div><p class="menu-item-desc">Kovászos lepény, grillezett ribeye steak, gombaszósz</p></div>
+          <div class="menu-item"><div class="menu-item-header"><span class="menu-item-title">T-Bone Steak</span><div class="menu-item-dots"></div><span class="menu-item-price">9 900 Ft</span></div><p class="menu-item-desc">Kovászos lepény, grillezett T-bone steak, uborkaszósz</p></div>
+          <div class="menu-item"><div class="menu-item-header"><span class="menu-item-title">Lazac Steak</span><div class="menu-item-dots"></div><span class="menu-item-price">4 200 Ft</span></div><p class="menu-item-desc">Lazac grillezve, coleslaw saláta - választható körettel</p></div>
+          <div class="menu-item"><div class="menu-item-header"><span class="menu-item-title">Balkán Csevap</span><div class="menu-item-dots"></div><span class="menu-item-price">3 900 / 4 900 Ft</span></div><p class="menu-item-desc">Kovászos lepény, 4 db csevap, ajvár, hagyma</p></div>
+          <div class="menu-item"><div class="menu-item-header"><span class="menu-item-title">Grillsajt</span><div class="menu-item-dots"></div><span class="menu-item-price">4 200 Ft</span></div><p class="menu-item-desc">Friss natúr sajt grillezve, választható körettel</p></div>
+          <div class="menu-item"><div class="menu-item-header"><span class="menu-item-title">Grill Csirkemell</span><div class="menu-item-dots"></div><span class="menu-item-price">3 900 Ft</span></div><p class="menu-item-desc">Grillezett csirkemell cheddar ropogóssal - választható körettel</p></div>
+        </div>
+      </div>
+      
+      <!-- JOBB OSZLOP: BURGER ÉS KÖRET -->
+      <div>
+        <div class="menu-category reveal delay-2">
+          <h3>Szendvicsek és Burgerek</h3>
+          <p class="menu-item-desc" style="margin-bottom: 20px; color: var(--gold-ember);">Árak Szendvics / Menü bontásban értendők</p>
+          <div class="menu-item"><div class="menu-item-header"><span class="menu-item-title">Pulled Pork - Austin</span><div class="menu-item-dots"></div><span class="menu-item-price">3 200 / 4 200 Ft</span></div><p class="menu-item-desc">Kovászos lepény, tépett hús, cheddar, BBQ cherry szósz, savanyú uborka, jégsaláta</p></div>
+          <div class="menu-item"><div class="menu-item-header"><span class="menu-item-title">Pulled Pork - California</span><div class="menu-item-dots"></div><span class="menu-item-price">3 400 / 4 400 Ft</span></div><p class="menu-item-desc">Kovászos lepény, tépett hús, cheddar, BBQ California chocolate szósz, jégsaláta, lilahagyma lekvár</p></div>
+          <div class="menu-item"><div class="menu-item-header"><span class="menu-item-title">Pulled Pork - Texas</span><div class="menu-item-dots"></div><span class="menu-item-price">3 400 / 4 400 Ft</span></div><p class="menu-item-desc">Kovászos lepény, tépett hús, cheddar, BBQ mézes mustáros szósz, rukkola, majonézes lilahagyma</p></div>
+          <div class="menu-item"><div class="menu-item-header"><span class="menu-item-title">Smashburger - Pyron</span><div class="menu-item-dots"></div><span class="menu-item-price">3 400 / 4 400 Ft</span></div><p class="menu-item-desc">Kovászos lepény, marhahús pogácsa, bacon, lilahagyma lekvár, BBQ cherry bomb szósz, savanyú uborka, cheddar, rukkola</p></div>
+          <div class="menu-item"><div class="menu-item-header"><span class="menu-item-title">Smashburger - Colorado</span><div class="menu-item-dots"></div><span class="menu-item-price">3 400 / 4 400 Ft</span></div><p class="menu-item-desc">Kovászos lepény, marhahús pogácsa, bacon, paradicsom karika, BBQ classic szósz, hagyma, cheddar, jégsaláta</p></div>
+          <div class="menu-item"><div class="menu-item-header"><span class="menu-item-title">Smashburger - Maui</span><div class="menu-item-dots"></div><span class="menu-item-price">3 400 / 4 400 Ft</span></div><p class="menu-item-desc">Kovászos lepény, marhahús pogácsa, bacon, hagyma, BBQ classic szósz, ananász karika, cheddar, jégsaláta</p></div>
+        </div>
+        
+        <div class="menu-category reveal delay-3">
+          <h3>Köretek</h3>
+          <div class="menu-item compact"><div class="menu-item-header"><span class="menu-item-title">Hasábburgonya</span><div class="menu-item-dots"></div><span class="menu-item-price">800 Ft</span></div></div>
+          <div class="menu-item compact"><div class="menu-item-header"><span class="menu-item-title">Steakburgonya</span><div class="menu-item-dots"></div><span class="menu-item-price">850 Ft</span></div></div>
+          <div class="menu-item compact"><div class="menu-item-header"><span class="menu-item-title">Édesburgonya</span><div class="menu-item-dots"></div><span class="menu-item-price">950 Ft</span></div></div>
+          <div class="menu-item compact"><div class="menu-item-header"><span class="menu-item-title">Coleslaw Káposzta</span><div class="menu-item-dots"></div><span class="menu-item-price">700 Ft</span></div></div>
+        </div>
+      </div>
+    </div> <!-- Étlap container vége -->
+    
+    <!-- ================= ITALLAP SZEKCIÓ ================= -->
+    <div class="section-head reveal" style="margin-top: 80px; margin-bottom: 40px;">
+      <div class="eyebrow">FRISSÍTŐK ÉS PÁRLATOK</div>
+      <h2>Itallap</h2>
+    </div>
+
+    <div class="menu-container">
+      <!-- BAL OSZLOP: Üdítők, Kávé, Limonádé -->
+      <div>
+        <div class="menu-category reveal delay-1">
+          <h3>Üdítők</h3>
+          <div class="menu-item">
+            <div class="menu-item-header"><span class="menu-item-title">Pepsi 0,33L Doboz</span><div class="menu-item-dots"></div><span class="menu-item-price">650 Ft</span></div>
+            <p class="menu-item-desc">Pepsi, Max, Max twist, Max cherry, 7up, Schweppes tonic, Pink tonic, Bitter lemon, Canada dry, Dr. Pepper</p>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header"><span class="menu-item-title">Pepsi 0,5L PET</span><div class="menu-item-dots"></div><span class="menu-item-price">800 Ft</span></div>
+            <p class="menu-item-desc">Pepsi, Max, Max twist, Max cherry, 7up, Schweppes tonic, Pink tonic, Bitter lemon, Citrus mix, Canada dry, Mirinda, Mountain dew</p>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header"><span class="menu-item-title">Szentkirályi 0,5L PET</span><div class="menu-item-dots"></div><span class="menu-item-price">500 Ft</span></div>
+            <p class="menu-item-desc">Szénsavmentes, Szénsavas</p>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header"><span class="menu-item-title">Theodora Calcia Plus 0,7L PET</span><div class="menu-item-dots"></div><span class="menu-item-price">990 Ft</span></div>
+            <p class="menu-item-desc">Revital, Anti stress, Boost</p>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header"><span class="menu-item-title">Lipton ice tea 0,5L PET</span><div class="menu-item-dots"></div><span class="menu-item-price">800 Ft</span></div>
+            <p class="menu-item-desc">Barack, Citrom, Zöld-eper, Zéró</p>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header"><span class="menu-item-title">Toma 0,33L PET</span><div class="menu-item-dots"></div><span class="menu-item-price">990 Ft</span></div>
+            <p class="menu-item-desc">Alma, Narancs, Őszibarack</p>
+          </div>
+        </div>
+
+        <div class="menu-category reveal delay-2">
+          <h3>Kávé és Tea</h3>
+          <div class="menu-item compact"><div class="menu-item-header"><span class="menu-item-title">Ristretto, Espresso</span><div class="menu-item-dots"></div><span class="menu-item-price">800 Ft</span></div></div>
+          <div class="menu-item compact"><div class="menu-item-header"><span class="menu-item-title">Cappuccino</span><div class="menu-item-dots"></div><span class="menu-item-price">1 200 Ft</span></div></div>
+          <div class="menu-item compact"><div class="menu-item-header"><span class="menu-item-title">Latte / Flat White</span><div class="menu-item-dots"></div><span class="menu-item-price">1 300 Ft</span></div></div>
+          <div class="menu-item compact"><div class="menu-item-header"><span class="menu-item-title">Melange</span><div class="menu-item-dots"></div><span class="menu-item-price">1 500 Ft</span></div></div>
+          <div class="menu-item compact"><div class="menu-item-header"><span class="menu-item-title">Ice Coffee</span><div class="menu-item-dots"></div><span class="menu-item-price">1 900 Ft</span></div></div>
+          <div class="menu-item compact"><div class="menu-item-header"><span class="menu-item-title">Fekete / Gyümölcs / Zöld tea</span><div class="menu-item-dots"></div><span class="menu-item-price">1 350 Ft</span></div></div>
+          <div class="menu-item compact"><div class="menu-item-header"><span class="menu-item-title">Matcha Latte</span><div class="menu-item-dots"></div><span class="menu-item-price">1 700 Ft</span></div></div>
+        </div>
+
+        <div class="menu-category reveal delay-3">
+          <h3>Limonádék és Kevert Italok</h3>
+          <div class="sub-heading">LIMONÁDÉK (0,3L / 0,5L)</div>
+          <div class="menu-item compact"><div class="menu-item-header"><span class="menu-item-title">Citrus Mix</span><div class="menu-item-dots"></div><span class="menu-item-price">890 / 1 290 Ft</span></div></div>
+          <div class="menu-item compact"><div class="menu-item-header"><span class="menu-item-title">Erdei Gyümölcs / Eper</span><div class="menu-item-dots"></div><span class="menu-item-price">990 / 1 390 Ft</span></div></div>
+          <div class="menu-item compact"><div class="menu-item-header"><span class="menu-item-title">Mangó / Passion Fruit</span><div class="menu-item-dots"></div><span class="menu-item-price">990 / 1 390 Ft</span></div></div>
+          
+          <div class="sub-heading">KEVERT ITALOK (0,3L / 0,5L)</div>
+          <div class="menu-item compact"><div class="menu-item-header"><span class="menu-item-title">Aperol Spritz</span><div class="menu-item-dots"></div><span class="menu-item-price">2 700 Ft</span></div></div>
+          <div class="menu-item compact"><div class="menu-item-header"><span class="menu-item-title">Lime Sörkoktél</span><div class="menu-item-dots"></div><span class="menu-item-price">900 / 1 800 Ft</span></div></div>
+          <div class="menu-item compact"><div class="menu-item-header"><span class="menu-item-title">Eper Sörkoktél</span><div class="menu-item-dots"></div><span class="menu-item-price">950 / 1 900 Ft</span></div></div>
+        </div>
+      </div>
+
+      <!-- JOBB OSZLOP: Sörök, Borok, Röviditalok -->
+      <div>
+        <div class="menu-category reveal delay-1">
+          <h3>Sörök</h3>
+          <div class="sub-heading">CSAPOLT SÖRÖK (POHÁR / KORSÓ)</div>
+          <div class="menu-item compact"><div class="menu-item-header"><span class="menu-item-title">Coors</span><div class="menu-item-dots"></div><span class="menu-item-price">890 / 1 290 Ft</span></div></div>
+          <div class="menu-item compact"><div class="menu-item-header"><span class="menu-item-title">Hoegarden</span><div class="menu-item-dots"></div><span class="menu-item-price">990 / 1 990 Ft</span></div></div>
+
+          <div class="sub-heading">ÜVEGES SÖRÖK</div>
+          <div class="menu-item compact"><div class="menu-item-header"><span class="menu-item-title">Stella Artois 0,33L Pal</span><div class="menu-item-dots"></div><span class="menu-item-price">800 Ft</span></div></div>
+          <div class="menu-item compact"><div class="menu-item-header"><span class="menu-item-title">Stella Artois 0,33L Pal Non Alc.</span><div class="menu-item-dots"></div><span class="menu-item-price">800 Ft</span></div></div>
+          <div class="menu-item compact"><div class="menu-item-header"><span class="menu-item-title">Miller Genuine Draft 0,33L</span><div class="menu-item-dots"></div><span class="menu-item-price">900 Ft</span></div></div>
+
+          <div class="sub-heading">DOBOZOS SÖRÖK (0,5 L)</div>
+          <div class="menu-item compact"><div class="menu-item-header"><span class="menu-item-title">Stella Artois</span><div class="menu-item-dots"></div><span class="menu-item-price">1 100 Ft</span></div></div>
+          <div class="menu-item compact"><div class="menu-item-header"><span class="menu-item-title">Guinness</span><div class="menu-item-dots"></div><span class="menu-item-price">1 990 Ft</span></div></div>
+          <div class="menu-item compact"><div class="menu-item-header"><span class="menu-item-title">Helka - Jómadár (kölsch típusú ALE)</span><div class="menu-item-dots"></div><span class="menu-item-price">1 350 Ft</span></div></div>
+          <div class="menu-item compact"><div class="menu-item-header"><span class="menu-item-title">Helka - Kleine Fische (bajor búzasör)</span><div class="menu-item-dots"></div><span class="menu-item-price">1 450 Ft</span></div></div>
+          <div class="menu-item compact"><div class="menu-item-header"><span class="menu-item-title">Helka - Horka (fekete kölsch)</span><div class="menu-item-dots"></div><span class="menu-item-price">1 450 Ft</span></div></div>
+          <div class="menu-item compact"><div class="menu-item-header"><span class="menu-item-title">Helka - Kelén (IPA)</span><div class="menu-item-dots"></div><span class="menu-item-price">1 600 Ft</span></div></div>
+          <div class="menu-item compact"><div class="menu-item-header"><span class="menu-item-title">Helka - Sajka (Meggysör)</span><div class="menu-item-dots"></div><span class="menu-item-price">1 600 Ft</span></div></div>
+        </div>
+        
+        <div class="menu-category reveal delay-2">
+          <h3>Bor és Pezsgő <span class="cat-note">DL / PALACK</span></h3>
+          <div class="menu-item">
+            <div class="menu-item-header"><span class="menu-item-title">Sabar - Dűlő Borház</span><div class="menu-item-dots"></div><span class="menu-item-price">1 290 / 7 990 Ft</span></div>
+            <p class="menu-item-desc">Cabernet birtok vörös, Cabernet franc rosé, Kéknyelű, Rajnai rizling "Hercegföld", Olaszrizling "Birtokbor"</p>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header"><span class="menu-item-title">Kékajtó Borászat</span><div class="menu-item-dots"></div><span class="menu-item-price">1 290 / 7 990 Ft</span></div>
+            <p class="menu-item-desc">Társasjáték Házasítás, Kőröshegy Olaszrizling</p>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header"><span class="menu-item-title">Hungária extra dry Pezsgő</span><div class="menu-item-dots"></div><span class="menu-item-price">1 290 / 7 990 Ft</span></div>
+          </div>
+        </div>
+
+        <div class="menu-category reveal delay-3">
+          <h3>Pálinkák <span class="cat-note">2cl / 4cl</span></h3>
+          <div class="sub-heading">SZABORKÚTI PÁLINKÁK</div>
+          <div class="menu-item compact"><div class="menu-item-header"><span class="menu-item-title">Szilva Lepotica 2023</span><div class="menu-item-dots"></div><span class="menu-item-price">1 400 / 2 800 Ft</span></div></div>
+          <div class="menu-item compact"><div class="menu-item-header"><span class="menu-item-title">Naspolya 2024</span><div class="menu-item-dots"></div><span class="menu-item-price">1 500 / 2 900 Ft</span></div></div>
+          <div class="menu-item compact"><div class="menu-item-header"><span class="menu-item-title">Vilmos körte Pálinka</span><div class="menu-item-dots"></div><span class="menu-item-price">1 400 / 2 800 Ft</span></div></div>
+
+          <div class="sub-heading">BRILL PÁLINKAHÁZ</div>
+          <div class="menu-item compact"><div class="menu-item-header"><span class="menu-item-title">Sárgabarack pálinka</span><div class="menu-item-dots"></div><span class="menu-item-price">1 700 / 3 400 Ft</span></div></div>
+          <div class="menu-item compact"><div class="menu-item-header"><span class="menu-item-title">Birskörte pálinka</span><div class="menu-item-dots"></div><span class="menu-item-price">1 850 / 3 700 Ft</span></div></div>
+          <div class="menu-item compact"><div class="menu-item-header"><span class="menu-item-title">Cigánymeggy pálinka</span><div class="menu-item-dots"></div><span class="menu-item-price">1 500 / 3 000 Ft</span></div></div>
+          <div class="menu-item compact"><div class="menu-item-header"><span class="menu-item-title">Eper párlat</span><div class="menu-item-dots"></div><span class="menu-item-price">2 000 / 4 000 Ft</span></div></div>
+          <div class="menu-item compact"><div class="menu-item-header"><span class="menu-item-title">Mátrai muskotály (szőlő)</span><div class="menu-item-dots"></div><span class="menu-item-price">1 400 / 2 800 Ft</span></div></div>
+          <div class="menu-item compact"><div class="menu-item-header"><span class="menu-item-title">Aszútörköly pálinka (érlelt)</span><div class="menu-item-dots"></div><span class="menu-item-price">1 400 / 2 800 Ft</span></div></div>
+        </div>
+
+        <div class="menu-category reveal delay-1">
+          <h3>Párolt Italok és Likőrök <span class="cat-note">2cl / 4cl</span></h3>
+          <div class="menu-item compact"><div class="menu-item-header"><span class="menu-item-title">Hendricks Gin</span><div class="menu-item-dots"></div><span class="menu-item-price">1 200 / 2 400 Ft</span></div></div>
+          <div class="menu-item compact"><div class="menu-item-header"><span class="menu-item-title">Hendricks Another Gin</span><div class="menu-item-dots"></div><span class="menu-item-price">1 250 / 2 500 Ft</span></div></div>
+          <div class="menu-item compact"><div class="menu-item-header"><span class="menu-item-title">Dictator 12 yo Rum</span><div class="menu-item-dots"></div><span class="menu-item-price">1 350 / 2 700 Ft</span></div></div>
+          <div class="menu-item compact"><div class="menu-item-header"><span class="menu-item-title">Tullamore Dew Whisky</span><div class="menu-item-dots"></div><span class="menu-item-price">1 050 / 2 100 Ft</span></div></div>
+          <div class="menu-item compact"><div class="menu-item-header"><span class="menu-item-title">Monkey Shoulder Whisky</span><div class="menu-item-dots"></div><span class="menu-item-price">1 300 / 2 600 Ft</span></div></div>
+          <div class="menu-item compact"><div class="menu-item-header"><span class="menu-item-title">Glenfiddich 15 yo Whisky</span><div class="menu-item-dots"></div><span class="menu-item-price">1 850 / 3 700 Ft</span></div></div>
+          <div class="menu-item compact"><div class="menu-item-header"><span class="menu-item-title">Teqila Milagro Silver</span><div class="menu-item-dots"></div><span class="menu-item-price">1 400 / 2 800 Ft</span></div></div>
+          <div class="menu-item compact"><div class="menu-item-header"><span class="menu-item-title">Reyka Vodka</span><div class="menu-item-dots"></div><span class="menu-item-price">1 350 / 2 700 Ft</span></div></div>
+          <div class="menu-item compact"><div class="menu-item-header"><span class="menu-item-title">St. Remy XO Brandy</span><div class="menu-item-dots"></div><span class="menu-item-price">1 350 / 2 700 Ft</span></div></div>
+          <div class="menu-item compact"><div class="menu-item-header"><span class="menu-item-title">Unicum</span><div class="menu-item-dots"></div><span class="menu-item-price">1 050 / 2 100 Ft</span></div></div>
+          <div class="menu-item compact"><div class="menu-item-header"><span class="menu-item-title">Jagermeister</span><div class="menu-item-dots"></div><span class="menu-item-price">1 100 / 2 200 Ft</span></div></div>
+        </div>
+
+      </div>
+    </div> <!-- Itallap container vége -->
+    
+    <div class="menu-footer reveal">
+      Az árak forintban értendők és az áfát tartalmazzák! Betétdíjas termékeink +50 Ft DRS.<br>
+      Az allergénekről érdeklődjön munkatársainknál!<br>
+      <span style="color: var(--gold-ember); margin-top: 10px; display: inline-block;">18 éven aluliakat szeszesitallal nem szolgálunk ki!</span>
+    </div>
+  </div>
+</section>
+
+<!-- RÓLUNK / FILOZÓFIA -->
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <div class="eyebrow">A PYRON FILOZÓFIA</div>
+        <h2 style="font-size:clamp(2.2rem,4.5vw,3.2rem); margin:14px 0 26px;">Nem grillezünk.<br>Tüzet szelídítünk.</h2>
+        <p>A PYRON nevében is ott a görög <strong>pyr</strong>, vagyis tűz — mert nálunk minden a lángból indul. Nincs gyorsítás, nincs kompromisszum: a parázs hőfoka szabja meg a tempót, nem az óra.</p>
+        <p>Letisztult tálalás, komoly alapanyagok, és egy konyha, ami nem bújik el a füst mögé, hanem büszkén megmutatja. Ez egy <strong>kikötő menti bisztró</strong>, ahol a nyári este a grill illatával kezdődik.</p>
+      </div>
+      <div class="flame-panel reveal delay-1">
+        <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMax slice">
+          <path d="M200,500 C120,420 140,340 180,280 C160,320 190,340 200,300 C210,350 250,360 230,420 C280,380 270,320 240,260 C300,300 320,380 280,460 C340,420 350,340 300,260 C260,180 220,160 220,100 C190,160 160,180 170,240 C130,220 140,160 170,110 C110,150 90,230 130,320 C90,300 70,240 90,180 C40,260 60,380 130,450 C160,480 180,495 200,500 Z" fill="#e85d0e" opacity="0.5"/>
+        </svg>
+        <div class="tag">Balatonföldvár · Budapesti út 120</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="location">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">HOL TALÁLSZ MINKET</div>
+      <h2>Gyere el a parázshoz</h2>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="location-grid">
+      <div class="location-info reveal delay-1">
+        <div class="info-row">
+          <span class="info-label">Cím</span>
+          <span class="info-value">Balatonföldvár, Budapesti út 120, 8623</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Telefon</span>
+          <span class="info-value"><a href="tel:+36708844730">06 70 884 4730</a></span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Nyitvatartás</span>
+          <span class="info-value">Ma nyitva · zárás 21:00</span>
+          <span class="info-note">A pontos napi nyitvatartásért hívj minket, vagy nézd meg a Google-profilunkat.</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Weboldal</span>
+          <span class="info-value"><a href="https://pyronbistro.hu" target="_blank" rel="noopener">pyronbistro.hu</a></span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Szolgáltatás</span>
+          <span class="info-value">Helyben fogyasztás · Kifőzde</span>
+        </div>
+      </div>
+      <div class="location-map reveal delay-2">
+        <div>
+          <div class="pin"><svg viewBox="0 0 24 24"><path d="M12 2C7.6 2 4 5.6 4 10c0 6 8 12 8 12s8-6 8-12c0-4.4-3.6-8-8-8zm0 11c-1.7 0-3-1.3-3-3s1.3-3 3-3 3 1.3 3 3-1.3 3-3 3z"/></svg></div>
+          <h3>Balatonföldvár</h3>
+          <p>A kikötő közelében, könnyen megközelíthető helyen várunk — nyáron a legjobb parázsillat a parton.</p>
+        </div>
+        <a class="btn btn-primary" style="align-self:flex-start;" href="https://www.google.com/maps/search/?api=1&query=PYRON+Bistro+Balatonf%C3%B6ldv%C3%A1r+Budapesti+%C3%BAt+120" target="_blank" rel="noopener">Nyitás Google Térképen →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top reveal">
+      <div>
+        <div class="logo">
+          <a href="#">
+            <img src="pyron_transparent.png" alt="PYRON" class="logo-img">
+            <span class="logo-title" style="font-size: 2.6rem;">PYRON</span>
+          </a>
+        </div>
+        <div class="footer-tag">Food from Fire · Balatonföldvár</div>
+      </div>
+      <div class="footer-links">
+        <a href="#menu">Étlap</a>
+        <a href="#about">Rólunk</a>
+        <a href="tel:+36708844730">06 70 884 4730</a>
+        <a href="https://pyronbistro.hu" target="_blank" rel="noopener">pyronbistro.hu</a>
+      </div>
+    </div>
+    <div class="footer-bottom reveal delay-1">
+      <span>© 2026 PYRON BISTRO</span>
+      <span>BALATONFÖLDVÁR, BUDAPESTI ÚT 120, 8623</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Kényszerítjük a böngészőt, hogy betöltéskor/frissítéskor MINDIG a legtetejére ugorjon:
+  if ('scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+  }
+  window.scrollTo(0, 0);
+
+  // ---------- INTELLIGENS NYITVATARTÁS ----------
+  function updateOpeningHours() {
+    const statusEl = document.getElementById('status-display');
+    if (!statusEl) return;
+
+    const now = new Date();
+    const day = now.getDay(); // 0 = Vasárnap, 1 = Hétfő, 2 = Kedd ... 6 = Szombat
+    const hour = now.getHours();
+
+    // Hétfő (1) és Kedd (2) -> 15:00 - 21:00 nyitva
+    // Szeredától Vasárnapig (3, 4, 5, 6, 0) -> 10:00 - 21:00 nyitva
+    const isLateDay = (day === 1 || day === 2);
+    const openHour = isLateDay ? 15 : 10;
+    const closeHour = 21;
+
+    const napok = ["vasárnap", "hétfő", "kedd", "szerda", "csütörtök", "péntek", "szombat"];
+
+    if (hour >= openHour && hour < closeHour) {
+      // Jelenleg NYITVA van
+      statusEl.innerHTML = `🕗 <span style="color: var(--smoke-cream);">Ma nyitva</span> · <strong>zárás 21:00</strong>`;
+    } else if (hour < openHour) {
+      // Reggel/delelőtt van, ma még nem nyitott ki
+      statusEl.innerHTML = `🕗 <span style="color: var(--ash-dim);">Zárva</span> · nyitás: <strong>ma ${openHour}:00</strong>`;
+    } else {
+      // Zárás után vagyunk (21:00 után), a következő napi nyitást számoljuk
+      const nextDayIndex = (day + 1) % 7;
+      const nextDayName = napok[nextDayIndex];
+      const nextOpenHour = (nextDayIndex === 1 || nextDayIndex === 2) ? 15 : 10;
+      
+      statusEl.innerHTML = `🕗 <span style="color: var(--ash-dim);">Zárva</span> · nyitás: <strong>${nextDayName} ${nextOpenHour}:00</strong>`;
+    }
+  }
+
+  // Azonnal lefuttatjuk, mihelyt betöltött az oldal
+  updateOpeningHours();
+
+  // ---------- EMBER PARTICLES (PARÁZSLÁS) ----------
+  const container = document.getElementById('embers');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduceMotion){
+    const count = 22;
+    for(let i=0;i<count;i++){
+      const e = document.createElement('div');
+      e.className = 'ember';
+      const left = Math.random()*100;
+      const duration = 6 + Math.random()*6;
+      const delay = Math.random()*10;
+      const drift = (Math.random()*60-30) + 'px';
+      const size = 3 + Math.random()*4;
+      e.style.left = left + '%';
+      e.style.width = size + 'px';
+      e.style.height = size + 'px';
+      e.style.animationDuration = duration + 's';
+      e.style.animationDelay = delay + 's';
+      e.style.setProperty('--drift', drift);
+      container.appendChild(e);
+    }
+  }
+
+  // ---------- SCROLL REVEAL ANIMÁCIÓK ----------
+  const revealElements = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('active');
+      } else {
+        entry.target.classList.remove('active');
+      }
+    });
+  }, {
+    root: null,
+    threshold: 0.1,
+    rootMargin: "0px 0px -40px 0px"
+  });
+
+  revealElements.forEach(el => revealObserver.observe(el));
+</script>
+
+</body>
+</html>
